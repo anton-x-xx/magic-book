@@ -10,7 +10,7 @@
 
 [Android 3.28 源代码与构建方法](android/src/3.28/README.md)。在仓库根目录运行 `python3 android/src/3.28/build.py`，生成 HTML 与未签名 APK。覆盖安装需要原签名，由维护者私下保管。
 
-历史测试版 3.35 尚待恢复原始安装包及源码，当前不是 GitHub 发布版本。详见开发进度。
+历史测试版 3.35 原始 APK 已由维护者提供并完成签名及完整性校验；[网页层源码恢复和重打包工具](android/src/3.35/README.md) 已提交。原 APK 尚未同步至 GitHub，因此当前发布版本仍为 3.28。
 
 ## AI 协作与项目记忆
 
