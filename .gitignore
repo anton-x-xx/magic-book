@@ -1,0 +1,25 @@
+# Local signing credentials and private data
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+local.properties
+*signing-password*
+*signing.properties
+keystore.properties
+private/
+backups/
+*.mdx
+*.mdd
+
+# Local generated build outputs
+android/src/*/build/
+android/src/*/build-edited/
+__pycache__/
+*.pyc
+.DS_Store
