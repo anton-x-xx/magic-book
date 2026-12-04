@@ -4,13 +4,15 @@
 
 ## 下载与构建
 
-当前 GitHub 已发布 Android 3.28（versionCode 58）。
+当前 GitHub 已发布 Android 3.35（versionCode 65）。
 
-[下载 Android 3.28 APK](https://github.com/anton-x-xx/magic-book/raw/refs/heads/main/android/magic-wordbook-3.28.apk)
+[下载 Android 3.35 APK](https://github.com/anton-x-xx/magic-book/raw/refs/heads/main/android/magic-wordbook-3.35.apk)
 
-[Android 3.28 源代码与构建方法](android/src/3.28/README.md)。在仓库根目录运行 `python3 android/src/3.28/build.py`，生成 HTML 与未签名 APK。覆盖安装需要原签名，由维护者私下保管。
+> **升级提示（更换签名证书）**：自 3.35 起使用新签名证书（SHA-256：`121eb47c4a7bd474242854f1cd089181b0e05191f743c977237020c5c677b068`），与 3.28 证书（`b6103102…`）不兼容，无法直接覆盖安装。3.28 及更早版本用户升级前请务必先在应用内导出 JSON 备份，卸载旧版后再安装 3.35 并恢复数据。
 
-历史测试版 3.35 原始 APK 已由维护者提供并完成签名及完整性校验；[网页层源码恢复和重打包工具](android/src/3.35/README.md) 已提交。原 APK 尚未同步至 GitHub，因此当前发布版本仍为 3.28。
+[Android 3.35 网页层源码恢复与重打包方法](android/src/3.35/README.md)。在仓库根目录运行 `python android/src/3.35/build.py`，可从原始 APK 提取完整可编辑 HTML（`android/src/3.35/build/index.html`）并支持重打包为未签名 APK。
+
+历史版本 [Android 3.28 APK](https://github.com/anton-x-xx/magic-book/raw/refs/heads/main/android/magic-wordbook-3.28.apk)（versionCode 58）及 [3.28 源码构建方法](android/src/3.28/README.md) 仍保留在仓库中。签名密钥由维护者私下保管。
 
 ## AI 协作与项目记忆
 

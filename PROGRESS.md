@@ -4,23 +4,22 @@
 
 ## 已核验的远程状态
 - 仓库：anton-x-xx/magic-book，main。
-- 当前已发布 Android 3.28（versionCode 58）；原发布提交 2cb3a1d9af629e419be3216cd5bdd9ac2126b403。
-- APK：android/magic-wordbook-3.28.apk；发布元数据 android/latest.json 记录 SHA-256：cf17409747058445058e61c20376818ac10e2778c5b12480578da190c9bd1257。
-- 源码及说明：android/src/3.28/README.md。以 3.17 APK 为资源和外壳基础，Python 3 build.py 还原 HTML 并生成未签名 APK。
-- 当前会话未重新构建 APK 或运行真机测试；上述版本和哈希来自既有远程提交记录。
+- 当前已发布 Android 3.35（versionCode 65）。
+- APK：android/magic-wordbook-3.35.apk；SHA-256：`e8e8688de5861bb991dee8fc9cb1157a600ce9660853decf25c520c5af71f603`。发布元数据已更新至 android/latest.json。
+- 签名证书（APK v2）：SHA-256 `121eb47c4a7bd474242854f1cd089181b0e05191f743c977237020c5c677b068`（`CN=Magic Wordbook Android`）。已与 3.28（v2/v3 证书 `b6103102e2c7f9f0704daf2257685559c435c90b87a8ea493a4e8feaded733c2`）比对：证书不一致且 3.35 无 v3 密钥轮换记录，不能从 3.28 直接覆盖安装；维护者已确认切换为新签名证书发布。
+- 网页层源码恢复：运行 `python android/src/3.35/build.py` 提取完整可编辑 `android/src/3.35/build/index.html`（SHA-256：`b04c64c1bc8e24611997c8bf7ed1aecc96652866f48eafff99806c39ab1a29b9`）。
+- 隐私与许可核验：对比 3.28 与 3.35 APK 全部文件，仅 `AndroidManifest.xml` 与 `assets/index.html` 及签名信息变化；`assets/licenses/`（`GPL-3.txt`、`meSpeak-README.md`）完整保留，未发现个人数据、签名密钥或未授权词典文件。
+- 历史发布版本 3.28（versionCode 58，SHA-256 `cf17409747058445058e61c20376818ac10e2778c5b12480578da190c9bd1257`）及其源码工具（android/src/3.28/README.md）仍保留在仓库中。
 
-## 更高测试版（历史交付记录，产物待恢复）
+## 历史版本与当前缺口
 - 3.29/3.30：连续查词保留输入、历史词回填、完全返回首页后清空；3.30 曾因原密钥问题仅生成未签名包。
-- 3.34：历史交付记录称已实现模糊词/短语搜索、小型无边框发音图标、个人内容可点击和编辑。
-- 3.35：历史最后报告的测试包为 magic-wordbook-3.35-test.apk；短语例句优先默认词典再回退、优先翻译、每义至多两句；历史报告称沿用 3.34 签名，尚未做 MDX 真机测试。
-- 2026-12-04 维护者已上传原始 3.35 APK 至对话；实测版本号 65、包名 app.elaina.wordbook、APK v2 签名及内容摘要通过。已提取完整网页层源码并测试重打包，全部 ZIP 成员内容一致。恢复工具见 android/src/3.35/README.md。原 APK 二进制尚未同步至 GitHub；原生工程和真机测试仍缺失，3.28 仍是发布版本。
+- 3.34：历史交付记录称已实现模糊词/短语搜索、小型无边框发音图标、个人内容可点击和编辑（上述能力均已在 3.35 网页层差异比对中核实存在）。
+- 3.35 原生 Java/Kotlin 工程尚未恢复，AndroidManifest 修改或原生端变更仍需反编译/重建或从原始工程恢复；MDX 词典导入与短语查词的 Android 真机测试尚未在本会话执行。
 
 ## 下一步（优先级顺序）
-1. 将已核验原始 3.35 APK 同步到 GitHub，比较 3.28 和 3.35 证书，恢复原生工程（若可用），检查是否还有更新版本。
-2. 对比 3.28，恢复真实的 3.35 修改并检查数据迁移；如无法恢复源代码，明确说明重建是新实现，不是原版本。
-3. 检查备份恢复、查词交互、词典导入及短语、复习间隔、夜间界面；尤其需补 MDX 真机测试。
-4. 取得维护者发布授权后上传实际 APK 及对应源码，更新 android/latest.json、README.md 和 CHANGELOG.md，保留旧版下载及升级兼容性。
-5. 后续任务按 AGENTS.md 更新交接记录，包括提交、测试和未解决问题。
+1. 在真机上完成 3.35 的 MDX 词典导入、短语查词、备份恢复与昼夜模式回归测试。
+2. 如有需要，恢复或重建原生 Android 工程（Gradle/Java/Kotlin），以便后续递增 `versionCode` 和维护原生能力。
+3. 后续任务按 AGENTS.md 更新交接记录，包括提交、测试和未解决问题。
 
 ## 当前变更
-建立跨 AI 项目知识文档并新增 3.35 网页层恢复与重打包工具，不改变现有发布 APK、版本号及更新入口。
+将已核验的原始 `android/magic-wordbook-3.35.apk`（versionCode 65）同步至仓库，提取验证网页层源码，检查隐私与分发许可，更新 `android/latest.json`、`README.md`、`android/src/3.35/README.md`、`CHANGELOG.md` 和 `PROGRESS.md` 完成 3.35 新密钥发布。
