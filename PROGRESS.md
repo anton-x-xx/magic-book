@@ -1,13 +1,13 @@
 # 开发交接与当前状态
 
-更新：2026-12-04
+更新：2026-12-05
 
 ## 已核验的远程状态
 - 仓库：anton-x-xx/magic-book，main。
 - 当前已发布 Android 3.35（versionCode 65）。
 - APK：android/magic-wordbook-3.35.apk；SHA-256：`e8e8688de5861bb991dee8fc9cb1157a600ce9660853decf25c520c5af71f603`。发布元数据已更新至 android/latest.json。
 - 签名证书（APK v2）：SHA-256 `121eb47c4a7bd474242854f1cd089181b0e05191f743c977237020c5c677b068`（`CN=Magic Wordbook Android`）。已与 3.28（v2/v3 证书 `b6103102e2c7f9f0704daf2257685559c435c90b87a8ea493a4e8feaded733c2`）比对：证书不一致且 3.35 无 v3 密钥轮换记录，不能从 3.28 直接覆盖安装；维护者已确认切换为新签名证书发布。
-- 网页层源码恢复：运行 `python android/src/3.35/build.py` 提取完整可编辑 `android/src/3.35/build/index.html`（SHA-256：`b04c64c1bc8e24611997c8bf7ed1aecc96652866f48eafff99806c39ab1a29b9`）。
+- 网页层源码恢复：运行 `python android/src/3.35/build.py` 提取原始 APK 网页并应用仓库中的 `webview.patch`（若有）；脚本拒绝覆盖不同的本地 HTML。
 - 隐私与许可核验：对比 3.28 与 3.35 APK 全部文件，仅 `AndroidManifest.xml` 与 `assets/index.html` 及签名信息变化；`assets/licenses/`（`GPL-3.txt`、`meSpeak-README.md`）完整保留，未发现个人数据、签名密钥或未授权词典文件。
 - 历史发布版本 3.28（versionCode 58，SHA-256 `cf17409747058445058e61c20376818ac10e2778c5b12480578da190c9bd1257`）及其源码工具（android/src/3.28/README.md）仍保留在仓库中。
 
@@ -23,3 +23,7 @@
 
 ## 当前变更
 将已核验的原始 `android/magic-wordbook-3.35.apk`（versionCode 65）同步至仓库，提取验证网页层源码，检查隐私与分发许可，更新 `android/latest.json`、`README.md`、`android/src/3.35/README.md`、`CHANGELOG.md` 和 `PROGRESS.md` 完成 3.35 新密钥发布。
+
+## 2026-12-05：跨 AI 交接修复
+- 统一以 3.35 网页层为开发基线。修改后用 `--save-patch` 生成从原 APK 到当前网页的累计补丁，审查后将 `webview.patch` 与本文件一起提交并推送开发分支；换 AI 时从同一分支恢复。
+- 使用仓库原始 3.35 APK 运行交接回归测试，验证网页编辑不被覆盖、补丁恢复逐字节一致、重打包保留编辑且不修改原 APK。未签名，未做真机测试；发布文件与下载入口未变。
