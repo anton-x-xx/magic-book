@@ -2,6 +2,20 @@
 
 魔法主题英语学习网页及 Android 应用。
 
+## 3.41 测试版与反重力接手
+
+**3.41 测试版**（versionCode 71，2026-12-08）加入个人单词本横滑翻页。从右往左滑看下一页，从左往右滑看上一页。版本同时包含个人本搜索与排序、短语释义及词条义项跳转等前几次测试版改动。
+
+[下载 3.41 测试 APK](https://github.com/anton-x-xx/magic-book/raw/refs/heads/codex/wordbook-swipe-pagination/android/magic-wordbook-3.41-test.apk) · [开发进度与验证记录](PROGRESS.md#2026-12-08341-个人词本滑动翻页测试包)
+
+用 Antigravity 打开本仓库时，从 `codex/wordbook-swipe-pagination` 分支接手。先读 [AGENTS.md](AGENTS.md) 和 [PROGRESS.md](PROGRESS.md)，再从仓库根目录运行：
+
+```sh
+python android/src/3.35/build.py
+```
+
+编辑生成的 `android/src/3.35/build/index.html`。改完运行 `python android/src/3.35/build.py --save-patch`，提交更新后的 `android/src/3.35/webview.patch` 和交接记录。补丁从仓库原始 3.35 APK 恢复到当前分支的网页层版本。
+
 ## 下载与构建
 
 当前 GitHub 已发布 Android 3.35（versionCode 65）。
