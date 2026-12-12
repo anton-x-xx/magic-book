@@ -2,6 +2,12 @@
 
 魔法主题英语学习网页及 Android 应用。
 
+## 伊蕾娜版 3.50
+
+3.50 内置柯林斯离线词典，发音使用 Android 系统朗读。安装包沿用原应用签名。
+
+[下载 3.50 APK](https://github.com/anton-x-xx/magic-book/releases/download/elaina-v3.50/magic-wordbook-3.50-test.apk) · [查看开发与构建说明](android/src/3.50/README.md)
+
 ## 3.41 测试版与反重力接手
 
 **3.41 测试版**（versionCode 71，2026-12-08）加入个人单词本横滑翻页。从右往左滑看下一页，从左往右滑看上一页。版本同时包含个人本搜索与排序、短语释义及词条义项跳转等前几次测试版改动。

@@ -1,0 +1,56 @@
+--- a/smali/app/elaina/wordbook/Notebook$1.smali
++++ b/smali/app/elaina/wordbook/Notebook$1.smali
+@@ -35,7 +35,18 @@
+ .method public shouldInterceptRequest(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+     .locals 3
+ 
++    iget-object v0, p0, Lapp/elaina/wordbook/Notebook$1;->this$0:Lapp/elaina/wordbook/Notebook;
++
++    invoke-static {v0, p2}, Lapp/elaina/wordbook/BuiltinDictionary;->intercept(Landroid/content/Context;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    return-object v0
++
+     .line 33
++    :cond_0
+     invoke-interface {p2}, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
+ 
+     move-result-object p1
+@@ -52,7 +63,7 @@
+ 
+     const-string p2, "utf-8"
+ 
+-    if-eqz p1, :cond_0
++    if-eqz p1, :cond_1
+ 
+     .line 34
+     :try_start_0
+@@ -83,7 +94,7 @@
+     move-exception p1
+ 
+     .line 37
+-    :cond_0
++    :cond_1
+     new-instance p1, Landroid/webkit/WebResourceResponse;
+ 
+     new-instance v0, Ljava/io/ByteArrayInputStream;
+--- a/smali_classes2/app/elaina/wordbook/ReadBook.smali
++++ b/smali_classes2/app/elaina/wordbook/ReadBook.smali
+@@ -1075,13 +1075,7 @@
+ 
+     check-cast v0, Landroid/webkit/WebView;
+ 
+-    new-instance v1, Lapp/elaina/wordbook/ReadBook$Speech;
+-
+-    invoke-direct {v1, p0}, Lapp/elaina/wordbook/ReadBook$Speech;-><init>(Lapp/elaina/wordbook/ReadBook;)V
+-
+-    const-string v2, "ElainaSpeech"
+-
+-    invoke-virtual {v0, v1, v2}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
++    invoke-static {v0}, Lapp/elaina/wordbook/SystemSpeechBridge;->install(Landroid/webkit/WebView;)V
+ 
+     .line 38
+     :cond_0
